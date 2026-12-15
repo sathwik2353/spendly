@@ -1,0 +1,118 @@
+
+/* SPENDLY APP LOCK */
+
+#spendly-lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(224, 79, 22, .10), transparent 55%),
+    #09090b;
+  color: #f4f4f5;
+  font-family: "DM Sans", sans-serif;
+}
+
+#spendly-lock-screen[hidden] {
+  display: none !important;
+}
+
+.lock-card {
+  width: 100%;
+  max-width: 410px;
+  padding: 38px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 24px;
+  background: rgba(20,20,23,.82);
+  box-shadow: 0 24px 90px rgba(0,0,0,.5);
+  backdrop-filter: blur(24px);
+  text-align: center;
+}
+
+.lock-logo {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  background: #e04f16;
+  color: white;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.lock-card h1 {
+  margin: 0 0 9px;
+  font-size: 27px;
+  letter-spacing: -1px;
+}
+
+.lock-card p {
+  margin: 0 0 27px;
+  color: #a1a1aa;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.lock-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px 16px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+  outline: none;
+  background: #111114;
+  color: white;
+  font: inherit;
+  font-size: 15px;
+}
+
+.lock-input:focus {
+  border-color: #e04f16;
+  box-shadow: 0 0 0 3px rgba(224,79,22,.13);
+}
+
+.lock-button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 15px;
+  border: 0;
+  border-radius: 12px;
+  background: #e04f16;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity .2s, transform .2s;
+}
+
+.lock-button:hover {
+  opacity: .9;
+  transform: translateY(-1px);
+}
+
+.lock-button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.lock-message {
+  min-height: 20px;
+  margin-top: 15px;
+  color: #f87171;
+  font-size: 13px;
+}
+
+.lock-message.success {
+  color: #4ade80;
+}
+
+.lock-footer {
+  margin-top: 24px;
+  color: #71717a;
+  font-size: 12px;
+}

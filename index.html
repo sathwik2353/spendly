@@ -1,0 +1,1450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090B">
+
+  <title>Spendly — Your Money. Understood.</title>
+
+  <meta
+    name="description"
+    content="Understand your money with Spendly. Track spending, manage budgets, organize cards and wallets, and build better financial habits."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- =====================================================
+       BACKGROUND ATMOSPHERE
+  ====================================================== -->
+
+  <div class="background-effects" aria-hidden="true">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="ambient ambient-three"></div>
+    <div class="noise-overlay"></div>
+  </div>
+
+
+  <!-- =====================================================
+       NAVIGATION
+  ====================================================== -->
+
+  <header class="navbar" id="navbar">
+
+    <a href="#home" class="brand" aria-label="Spendly home">
+
+      <span class="brand-icon">
+        <span class="brand-symbol">S</span>
+      </span>
+
+      <span class="brand-name">spendly<span>.</span></span>
+
+    </a>
+
+
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+
+      <a href="#home" class="nav-link active">Home</a>
+
+      <a href="#features" class="nav-link">Features</a>
+
+      <a href="#experience" class="nav-link">Experience</a>
+
+      <a href="#how-it-works" class="nav-link">How it works</a>
+
+      <a href="#privacy" class="nav-link">Privacy</a>
+
+      <a href="app/index.html" class="mobile-dashboard-link">
+        Open dashboard <span>↗</span>
+      </a>
+
+    </nav>
+
+
+    <div class="nav-actions">
+
+      <a href="app/index.html" class="nav-cta">
+        Open dashboard
+        <span>↗</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+        type="button"
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <main>
+
+    <!-- =====================================================
+         HERO SECTION
+    ====================================================== -->
+
+    <section class="hero section-padding" id="home">
+
+      <div class="hero-grid">
+
+        <div class="hero-content reveal">
+
+          <div class="eyebrow">
+            <span class="status-dot"></span>
+            A clearer way to manage money
+          </div>
+
+          <h1>
+            Your money.
+            <br>
+            <span class="serif-text">Understood.</span>
+          </h1>
+
+          <p class="hero-description">
+            A thoughtful space for your finances.
+            Track spending, organize your money, manage budgets,
+            and understand where every decision takes you.
+          </p>
+
+          <div class="hero-actions">
+
+            <a href="app/index.html" class="primary-button">
+              Explore Spendly
+              <span class="button-arrow">↗</span>
+            </a>
+
+            <a href="#experience" class="secondary-button">
+              Discover the experience
+              <span>↓</span>
+            </a>
+
+          </div>
+
+          <div class="hero-note">
+            <span class="note-icon">✦</span>
+            <span>Clarity in every transaction. Control in every decision.</span>
+          </div>
+
+          <div class="hero-micro-stats">
+
+            <div>
+              <strong>01</strong>
+              <span>One clear view</span>
+            </div>
+
+            <div class="micro-divider"></div>
+
+            <div>
+              <strong>02</strong>
+              <span>Smarter tracking</span>
+            </div>
+
+            <div class="micro-divider"></div>
+
+            <div>
+              <strong>03</strong>
+              <span>Better awareness</span>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- HERO PRODUCT PREVIEW -->
+
+        <div class="hero-visual reveal" id="productWindow">
+
+          <div class="visual-orbit orbit-one"></div>
+          <div class="visual-orbit orbit-two"></div>
+
+          <div class="product-window">
+
+            <div class="window-topbar">
+
+              <div class="window-brand">
+                <span class="mini-brand-icon">S</span>
+                <strong>spendly</strong>
+              </div>
+
+              <div class="window-controls">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <div class="window-avatar">S</div>
+
+            </div>
+
+
+            <div class="dashboard-preview">
+
+              <aside class="preview-sidebar">
+
+                <span class="preview-sidebar-label">WORKSPACE</span>
+
+                <div class="preview-nav-item active">
+                  <span>◫</span> Overview
+                </div>
+
+                <div class="preview-nav-item">
+                  <span>⇄</span> Transactions
+                </div>
+
+                <div class="preview-nav-item">
+                  <span>▤</span> Budgets
+                </div>
+
+                <div class="preview-nav-item">
+                  <span>◉</span> Insights
+                </div>
+
+                <div class="preview-nav-item">
+                  <span>◎</span> Goals
+                </div>
+
+                <div class="preview-nav-item">
+                  <span>▣</span> Cards
+                </div>
+
+                <div class="preview-sidebar-bottom">
+                  <div class="preview-profile">
+                    <span class="profile-avatar">S</span>
+                    <span>
+                      <strong>Your account</strong>
+                      <small>Personal space</small>
+                    </span>
+                  </div>
+                </div>
+
+              </aside>
+
+
+              <div class="preview-main">
+
+                <div class="preview-heading">
+
+                  <div>
+                    <small>MONDAY, YOUR FINANCIAL SPACE</small>
+                    <h2>Good morning.</h2>
+                  </div>
+
+                  <button class="preview-period" type="button">
+                    This month⌄
+                  </button>
+
+                </div>
+
+
+                <div class="preview-balance-card">
+
+                  <div class="balance-card-top">
+                    <span>Total tracked balance</span>
+                    <span class="balance-eye">◉</span>
+                  </div>
+
+                  <div class="balance-amount">
+                    ₹63,500
+                  </div>
+
+                  <div class="balance-card-bottom">
+                    <span class="balance-change">↗ 12.8%</span>
+                    <span>Compared with last month</span>
+                  </div>
+
+                  <div class="balance-decoration"></div>
+
+                </div>
+
+
+                <div class="preview-stats-grid">
+
+                  <div class="preview-stat">
+                    <span class="stat-icon income-icon">↙</span>
+                    <small>Income</small>
+                    <strong>₹17,000</strong>
+                    <span class="stat-positive">This month</span>
+                  </div>
+
+                  <div class="preview-stat">
+                    <span class="stat-icon expense-icon">↗</span>
+                    <small>Expenses</small>
+                    <strong>₹4,470</strong>
+                    <span class="stat-muted">This month</span>
+                  </div>
+
+                </div>
+
+
+                <div class="preview-bottom-grid">
+
+                  <div class="preview-activity">
+
+                    <div class="preview-card-heading">
+                      <strong>Recent activity</strong>
+                      <span>•••</span>
+                    </div>
+
+                    <div class="preview-activity-row">
+                      <span class="activity-icon food">🍜</span>
+                      <span class="activity-copy">
+                        <strong>Groceries</strong>
+                        <small>Food · Today</small>
+                      </span>
+                      <strong class="activity-negative">−₹850</strong>
+                    </div>
+
+                    <div class="preview-activity-row">
+                      <span class="activity-icon shopping">◇</span>
+                      <span class="activity-copy">
+                        <strong>Shopping</strong>
+                        <small>Personal · Yesterday</small>
+                      </span>
+                      <strong class="activity-negative">−₹1,450</strong>
+                    </div>
+
+                    <div class="preview-activity-row">
+                      <span class="activity-icon income">↙</span>
+                      <span class="activity-copy">
+                        <strong>Income</strong>
+                        <small>Received · Recently</small>
+                      </span>
+                      <strong class="activity-positive">+₹5,000</strong>
+                    </div>
+
+                  </div>
+
+
+                  <div class="preview-spending">
+
+                    <div class="preview-card-heading">
+                      <strong>Spending</strong>
+                      <span>Monthly</span>
+                    </div>
+
+                    <div class="preview-chart" aria-label="Illustrative spending chart">
+                      <span style="height:35%"></span>
+                      <span style="height:55%"></span>
+                      <span style="height:43%"></span>
+                      <span style="height:72%"></span>
+                      <span style="height:50%"></span>
+                      <span style="height:85%"></span>
+                      <span class="highlight" style="height:63%"></span>
+                    </div>
+
+                    <div class="preview-chart-labels">
+                      <span>M</span>
+                      <span>T</span>
+                      <span>W</span>
+                      <span>T</span>
+                      <span>F</span>
+                      <span>S</span>
+                      <span>S</span>
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="floating-insight">
+
+            <div class="insight-icon">✦</div>
+
+            <div>
+              <strong>A clearer picture</strong>
+              <span>Your spending, organized.</span>
+            </div>
+
+          </div>
+
+
+          <div class="floating-badge">
+            <span class="floating-badge-dot"></span>
+            Made for clarity
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="hero-bottom-label">
+        <span>SCROLL TO EXPLORE</span>
+        <span class="scroll-line"></span>
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         EXPERIENCE INTRODUCTION
+    ====================================================== -->
+
+    <section class="experience section-padding" id="experience">
+
+      <div class="section-heading reveal">
+
+        <span class="section-eyebrow">THE SPENDLY EXPERIENCE</span>
+
+        <h2>
+          Everything in its place.
+          <br>
+          <span class="serif-text">Clarity in every detail.</span>
+        </h2>
+
+        <p>
+          Your financial life doesn't need to feel complicated.
+          Spendly brings the important pieces together in one
+          organized, easy-to-understand space.
+        </p>
+
+      </div>
+
+
+      <div class="experience-showcase reveal">
+
+        <div class="showcase-copy">
+          <span class="showcase-label">YOUR FINANCIAL OVERVIEW</span>
+
+          <h3>
+            See the bigger picture.
+          </h3>
+
+          <p>
+            Understand your tracked balances, income, expenses,
+            and financial activity without jumping between
+            disconnected screens.
+          </p>
+
+          <a href="app/index.html" class="text-link">
+            Explore your dashboard <span>↗</span>
+          </a>
+        </div>
+
+
+        <div class="showcase-visual">
+
+          <div class="showcase-glow"></div>
+
+          <div class="showcase-widget">
+
+            <div class="widget-top">
+              <span>YOUR BALANCE</span>
+              <span class="widget-menu">•••</span>
+            </div>
+
+            <strong class="widget-amount">₹63,500</strong>
+
+            <span class="widget-caption">
+              Illustrative preview balance
+            </span>
+
+            <div class="widget-divider"></div>
+
+            <div class="widget-bottom">
+              <div>
+                <span>Income</span>
+                <strong>₹17,000</strong>
+              </div>
+
+              <div>
+                <span>Expenses</span>
+                <strong>₹4,470</strong>
+              </div>
+
+              <div>
+                <span>Net</span>
+                <strong>₹12,530</strong>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="showcase-mini-widget">
+            <span class="mini-widget-icon">↗</span>
+            <div>
+              <strong>Financial awareness</strong>
+              <small>Every number has a place.</small>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FEATURES
+    ====================================================== -->
+
+    <section class="features-section section-padding" id="features">
+
+      <div class="section-heading reveal">
+
+        <span class="section-eyebrow">BUILT AROUND YOUR MONEY</span>
+
+        <h2>
+          More organized.
+          <br>
+          <span class="serif-text">Less overwhelming.</span>
+        </h2>
+
+        <p>
+          Useful tools that help you understand and organize
+          your everyday financial activity.
+        </p>
+
+      </div>
+
+
+      <div class="feature-grid">
+
+        <!-- FEATURE 1 -->
+
+        <article class="feature-card feature-large reveal">
+
+          <div class="feature-card-top">
+            <span class="feature-number">01 / OVERVIEW</span>
+            <span class="feature-symbol">◫</span>
+          </div>
+
+          <div class="feature-copy">
+            <h3>Your entire picture.</h3>
+            <p>
+              A unified overview of your tracked balances,
+              income, expenses, and recent activity.
+            </p>
+          </div>
+
+          <div class="feature-visual overview-visual">
+
+            <div class="overview-mini-card">
+              <small>TRACKED BALANCE</small>
+              <strong>₹63,500</strong>
+              <span>Across your wallets</span>
+            </div>
+
+            <div class="overview-progress">
+              <div>
+                <span>Monthly income</span>
+                <strong>₹17,000</strong>
+              </div>
+
+              <div class="overview-progress-track">
+                <span style="width:76%"></span>
+              </div>
+            </div>
+
+            <div class="overview-progress">
+              <div>
+                <span>Monthly expenses</span>
+                <strong>₹4,470</strong>
+              </div>
+
+              <div class="overview-progress-track">
+                <span style="width:38%"></span>
+              </div>
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <!-- FEATURE 2 -->
+
+        <article class="feature-card reveal">
+
+          <div class="feature-card-top">
+            <span class="feature-number">02 / BUDGETS</span>
+            <span class="feature-symbol">▤</span>
+          </div>
+
+          <div class="feature-copy">
+            <h3>Budgets with purpose.</h3>
+            <p>
+              Set category limits and see how much you've
+              used and how much remains.
+            </p>
+          </div>
+
+          <div class="feature-visual budget-visual">
+
+            <div class="budget-line">
+              <div>
+                <span>Food</span>
+                <strong>₹2,450 / ₹5,000</strong>
+              </div>
+
+              <div class="budget-progress">
+                <span style="width:49%"></span>
+              </div>
+            </div>
+
+            <div class="budget-line">
+              <div>
+                <span>Shopping</span>
+                <strong>₹1,850 / ₹3,000</strong>
+              </div>
+
+              <div class="budget-progress">
+                <span style="width:62%"></span>
+              </div>
+            </div>
+
+            <div class="budget-line">
+              <div>
+                <span>Transport</span>
+                <strong>₹620 / ₹2,000</strong>
+              </div>
+
+              <div class="budget-progress">
+                <span style="width:31%"></span>
+              </div>
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <!-- FEATURE 3 -->
+
+        <article class="feature-card reveal">
+
+          <div class="feature-card-top">
+            <span class="feature-number">03 / INSIGHTS</span>
+            <span class="feature-symbol">◉</span>
+          </div>
+
+          <div class="feature-copy">
+            <h3>Understand your patterns.</h3>
+            <p>
+              Explore spending categories and monthly
+              summaries to understand where money goes.
+            </p>
+          </div>
+
+          <div class="feature-visual insights-visual">
+
+            <div class="insight-total">
+              <span>Tracked spending</span>
+              <strong>₹4,470</strong>
+            </div>
+
+            <div class="insight-bars">
+              <span style="height:48%"></span>
+              <span style="height:75%"></span>
+              <span style="height:37%"></span>
+              <span style="height:90%"></span>
+              <span style="height:62%"></span>
+              <span style="height:42%"></span>
+              <span class="bar-highlight" style="height:70%"></span>
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <!-- FEATURE 4 -->
+
+        <article class="feature-card feature-large reveal">
+
+          <div class="feature-card-top">
+            <span class="feature-number">04 / SAVINGS GOALS</span>
+            <span class="feature-symbol">◎</span>
+          </div>
+
+          <div class="feature-copy">
+            <h3>Give your goals a place.</h3>
+            <p>
+              Create savings goals, track contributions,
+              and see your progress over time.
+            </p>
+          </div>
+
+          <div class="feature-visual savings-visual">
+
+            <div class="savings-ring">
+              <div class="ring-inner">
+                <strong>28%</strong>
+                <small>COMPLETED</small>
+              </div>
+            </div>
+
+            <div class="savings-info">
+              <span>YOUR SAVINGS GOAL</span>
+              <strong>New laptop</strong>
+              <p>₹18,000 saved</p>
+              <small>Target: ₹65,000</small>
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <!-- FEATURE 5 -->
+
+        <article class="feature-card reveal">
+
+          <div class="feature-card-top">
+            <span class="feature-number">05 / WALLETS</span>
+            <span class="feature-symbol">▣</span>
+          </div>
+
+          <div class="feature-copy">
+            <h3>Organize your wallets.</h3>
+            <p>
+              Keep separate wallet records and see their
+              tracked balances together.
+            </p>
+          </div>
+
+          <div class="feature-visual wallet-visual">
+
+            <div class="wallet-stack wallet-stack-one">
+              <span>MAIN ACCOUNT</span>
+              <strong>₹42,000</strong>
+              <small>•••• 2048</small>
+            </div>
+
+            <div class="wallet-stack wallet-stack-two">
+              <span>SAVINGS</span>
+              <strong>₹18,000</strong>
+              <small>•••• 8012</small>
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <!-- FEATURE 6 -->
+
+        <article class="feature-card reveal">
+
+          <div class="feature-card-top">
+            <span class="feature-number">06 / CARDS</span>
+            <span class="feature-symbol">▱</span>
+          </div>
+
+          <div class="feature-copy">
+            <h3>Your cards, organized.</h3>
+            <p>
+              Keep visual records of debit, credit,
+              and prepaid cards in one place.
+            </p>
+          </div>
+
+          <div class="feature-visual cards-visual">
+
+            <div class="sample-card sample-card-back"></div>
+
+            <div class="sample-card sample-card-front">
+              <div class="sample-card-top">
+                <strong>SPENDLY</strong>
+                <span>◈</span>
+              </div>
+
+              <div class="sample-card-chip"></div>
+
+              <div class="sample-card-number">
+                •••• &nbsp; •••• &nbsp; •••• &nbsp; 2048
+              </div>
+
+              <div class="sample-card-bottom">
+                <span>PERSONAL CARD</span>
+                <span>DEBIT</span>
+              </div>
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <!-- FEATURE 7 -->
+
+        <article class="feature-card feature-wide reveal">
+
+          <div class="feature-card-top">
+            <span class="feature-number">07 / TRANSACTIONS</span>
+            <span class="feature-symbol">⇄</span>
+          </div>
+
+          <div class="feature-wide-layout">
+
+            <div class="feature-copy">
+              <h3>Every transaction has a story.</h3>
+              <p>
+                Add income and expenses, assign categories,
+                choose wallets, search records, and keep
+                your financial history organized.
+              </p>
+            </div>
+
+            <div class="transaction-visual">
+
+              <div class="transaction-preview-row">
+                <span class="transaction-preview-icon">🍜</span>
+                <span>
+                  <strong>Groceries</strong>
+                  <small>Food · Today</small>
+                </span>
+                <b>−₹850</b>
+              </div>
+
+              <div class="transaction-preview-row">
+                <span class="transaction-preview-icon">◇</span>
+                <span>
+                  <strong>Shopping</strong>
+                  <small>Personal · Yesterday</small>
+                </span>
+                <b>−₹1,450</b>
+              </div>
+
+              <div class="transaction-preview-row">
+                <span class="transaction-preview-icon">↙</span>
+                <span>
+                  <strong>Income</strong>
+                  <small>Freelance · Recently</small>
+                </span>
+                <b class="positive">+₹5,000</b>
+              </div>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         INTERACTIVE DEMO
+    ====================================================== -->
+
+    <section class="demo-section section-padding" id="demo">
+
+      <div class="section-heading reveal">
+
+        <span class="section-eyebrow">A CLOSER LOOK</span>
+
+        <h2>
+          Explore the numbers.
+          <br>
+          <span class="serif-text">See how it comes together.</span>
+        </h2>
+
+        <p>
+          Try this illustrative spending overview.
+          Switch between periods to explore the chart.
+        </p>
+
+      </div>
+
+
+      <div class="demo-panel reveal">
+
+        <div class="demo-panel-header">
+
+          <div>
+            <span class="demo-label">SPENDLY PREVIEW</span>
+            <h3>Spending overview</h3>
+          </div>
+
+          <div class="demo-period-control" role="group" aria-label="Choose demo period">
+
+            <button
+              class="demo-period active"
+              type="button"
+              data-period="week"
+              aria-pressed="true"
+            >
+              Week
+            </button>
+
+            <button
+              class="demo-period"
+              type="button"
+              data-period="month"
+              aria-pressed="false"
+            >
+              Month
+            </button>
+
+            <button
+              class="demo-period"
+              type="button"
+              data-period="year"
+              aria-pressed="false"
+            >
+              Year
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <div class="demo-summary">
+
+          <div>
+            <span>Income</span>
+            <strong id="demoIncome">₹12,000</strong>
+          </div>
+
+          <div>
+            <span>Expenses</span>
+            <strong id="demoExpenses">₹3,450</strong>
+          </div>
+
+          <div>
+            <span>Remaining</span>
+            <strong id="demoRemaining">₹8,550</strong>
+          </div>
+
+        </div>
+
+
+        <div class="demo-chart" id="demoChart" aria-label="Interactive illustrative spending chart">
+
+          <div class="demo-chart-column">
+            <div class="demo-bar-pair">
+              <span class="demo-income-bar" style="height:85%"></span>
+              <span class="demo-expense-bar" style="height:34%"></span>
+            </div>
+            <small>Mon</small>
+          </div>
+
+          <div class="demo-chart-column">
+            <div class="demo-bar-pair">
+              <span class="demo-income-bar" style="height:65%"></span>
+              <span class="demo-expense-bar" style="height:44%"></span>
+            </div>
+            <small>Tue</small>
+          </div>
+
+          <div class="demo-chart-column">
+            <div class="demo-bar-pair">
+              <span class="demo-income-bar" style="height:95%"></span>
+              <span class="demo-expense-bar" style="height:28%"></span>
+            </div>
+            <small>Wed</small>
+          </div>
+
+          <div class="demo-chart-column">
+            <div class="demo-bar-pair">
+              <span class="demo-income-bar" style="height:70%"></span>
+              <span class="demo-expense-bar" style="height:55%"></span>
+            </div>
+            <small>Thu</small>
+          </div>
+
+          <div class="demo-chart-column">
+            <div class="demo-bar-pair">
+              <span class="demo-income-bar" style="height:88%"></span>
+              <span class="demo-expense-bar" style="height:42%"></span>
+            </div>
+            <small>Fri</small>
+          </div>
+
+          <div class="demo-chart-column">
+            <div class="demo-bar-pair">
+              <span class="demo-income-bar" style="height:75%"></span>
+              <span class="demo-expense-bar" style="height:66%"></span>
+            </div>
+            <small>Sat</small>
+          </div>
+
+          <div class="demo-chart-column">
+            <div class="demo-bar-pair">
+              <span class="demo-income-bar" style="height:55%"></span>
+              <span class="demo-expense-bar" style="height:32%"></span>
+            </div>
+            <small>Sun</small>
+          </div>
+
+        </div>
+
+
+        <div class="demo-chart-legend">
+          <span><i class="legend-income"></i> Income</span>
+          <span><i class="legend-expense"></i> Expenses</span>
+          <span class="demo-disclaimer">Illustrative figures</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         QUOTE
+    ====================================================== -->
+
+    <section class="quote-section section-padding reveal">
+
+      <span class="quote-mark">“</span>
+
+      <blockquote>
+        Financial clarity isn't about watching every number.
+        It's about understanding what those numbers mean.
+      </blockquote>
+
+      <div class="quote-caption">
+        <span></span>
+        THE SPENDLY PHILOSOPHY
+        <span></span>
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         HOW IT WORKS
+    ====================================================== -->
+
+    <section class="how-section section-padding" id="how-it-works">
+
+      <div class="section-heading reveal">
+
+        <span class="section-eyebrow">A SIMPLE WAY FORWARD</span>
+
+        <h2>
+          Start with clarity.
+          <br>
+          <span class="serif-text">Build your own system.</span>
+        </h2>
+
+        <p>
+          Start with a few simple steps and build a financial
+          workspace that reflects the way you manage money.
+        </p>
+
+      </div>
+
+
+      <div class="steps-grid">
+
+        <article class="step-card reveal">
+
+          <span class="step-number">01</span>
+
+          <div class="step-icon">◈</div>
+
+          <h3>Create your space.</h3>
+
+          <p>
+            Open your Spendly dashboard and organize
+            your personal financial workspace.
+          </p>
+
+        </article>
+
+
+        <article class="step-card reveal">
+
+          <span class="step-number">02</span>
+
+          <div class="step-icon">⇄</div>
+
+          <h3>Add your activity.</h3>
+
+          <p>
+            Record transactions, set up wallets,
+            and organize the categories that matter.
+          </p>
+
+        </article>
+
+
+        <article class="step-card reveal">
+
+          <span class="step-number">03</span>
+
+          <div class="step-icon">✦</div>
+
+          <h3>Understand your progress.</h3>
+
+          <p>
+            Explore your budgets, goals, reports,
+            and spending summaries.
+          </p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         PRIVACY
+    ====================================================== -->
+
+    <section class="privacy-section section-padding" id="privacy">
+
+      <div class="privacy-content reveal">
+
+        <span class="section-eyebrow">YOUR DATA. YOUR CONTROL.</span>
+
+        <h2>
+          Your financial space.
+          <br>
+          <span class="serif-text">Your decisions.</span>
+        </h2>
+
+        <p>
+          Spendly is designed to give you control over the
+          financial records you enter. Your local dashboard
+          stores its information in your browser.
+        </p>
+
+        <div class="privacy-points">
+
+          <div>
+            <span>✓</span>
+            <p>Manage your own records</p>
+          </div>
+
+          <div>
+            <span>✓</span>
+            <p>Export a backup of your data</p>
+          </div>
+
+          <div>
+            <span>✓</span>
+            <p>Choose what you add and remove</p>
+          </div>
+
+        </div>
+
+        <a href="app/index.html" class="primary-button">
+          Enter your workspace
+          <span class="button-arrow">↗</span>
+        </a>
+
+      </div>
+
+
+      <div class="privacy-art reveal">
+
+        <div class="privacy-circle circle-one"></div>
+        <div class="privacy-circle circle-two"></div>
+
+        <div class="privacy-orbit orbit-one"></div>
+        <div class="privacy-orbit orbit-two"></div>
+
+        <div class="privacy-lock">
+          <span class="lock-shackle"></span>
+          <span class="lock-body">
+            <span class="lock-keyhole"></span>
+          </span>
+        </div>
+
+        <div class="privacy-art-label">
+          <span class="privacy-art-dot"></span>
+          YOUR SPACE
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FAQ
+    ====================================================== -->
+
+    <section class="faq-section section-padding" id="faq">
+
+      <div class="section-heading reveal">
+
+        <span class="section-eyebrow">A FEW THINGS TO KNOW</span>
+
+        <h2>
+          Questions,
+          <span class="serif-text">answered.</span>
+        </h2>
+
+        <p>
+          A little more detail about what Spendly does
+          and how this version works.
+        </p>
+
+      </div>
+
+
+      <div class="faq-list reveal">
+
+        <article class="faq-item">
+
+          <button class="faq-question" type="button" aria-expanded="false">
+            What is Spendly?
+            <span class="faq-toggle">+</span>
+          </button>
+
+          <div class="faq-answer">
+            <p>
+              Spendly is a personal finance tracking interface
+              for organizing transactions, budgets, wallets,
+              savings goals, bills, cards, and reports.
+            </p>
+          </div>
+
+        </article>
+
+
+        <article class="faq-item">
+
+          <button class="faq-question" type="button" aria-expanded="false">
+            Does Spendly connect to my bank?
+            <span class="faq-toggle">+</span>
+          </button>
+
+          <div class="faq-answer">
+            <p>
+              This version does not connect to bank accounts.
+              You enter and manage your own financial records
+              manually in the dashboard.
+            </p>
+          </div>
+
+        </article>
+
+
+        <article class="faq-item">
+
+          <button class="faq-question" type="button" aria-expanded="false">
+            Can I manage multiple wallets and cards?
+            <span class="faq-toggle">+</span>
+          </button>
+
+          <div class="faq-answer">
+            <p>
+              Yes. The dashboard supports multiple wallet
+              records and visual card records. These are
+              organizational tools, not payment integrations.
+            </p>
+          </div>
+
+        </article>
+
+
+        <article class="faq-item">
+
+          <button class="faq-question" type="button" aria-expanded="false">
+            Where is my dashboard data stored?
+            <span class="faq-toggle">+</span>
+          </button>
+
+          <div class="faq-answer">
+            <p>
+              In this local version, dashboard information
+              is saved in your browser using localStorage.
+              It is not automatically synchronized between
+              different devices.
+            </p>
+          </div>
+
+        </article>
+
+
+        <article class="faq-item">
+
+          <button class="faq-question" type="button" aria-expanded="false">
+            Can I export my records?
+            <span class="faq-toggle">+</span>
+          </button>
+
+          <div class="faq-answer">
+            <p>
+              Yes. The dashboard includes CSV transaction
+              export and JSON backup functionality.
+            </p>
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FINAL CTA
+    ====================================================== -->
+
+    <section class="final-cta section-padding reveal">
+
+      <div class="cta-decoration cta-decoration-one"></div>
+      <div class="cta-decoration cta-decoration-two"></div>
+
+      <div class="cta-content">
+
+        <span class="section-eyebrow">A CLEARER FINANCIAL ROUTINE STARTS HERE</span>
+
+        <h2>
+          Make room for
+          <br>
+          <span class="serif-text">financial clarity.</span>
+        </h2>
+
+        <p>
+          Bring your financial activity together.
+          Understand your money, one decision at a time.
+        </p>
+
+        <a href="app/index.html" class="primary-button cta-button">
+          Open Spendly
+          <span class="button-arrow">↗</span>
+        </a>
+
+      </div>
+
+      <div class="cta-bottom-line">
+        <span>YOUR MONEY. UNDERSTOOD.</span>
+        <span>SPENDLY © <span id="ctaYear"></span></span>
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+
+  <footer class="footer">
+
+    <div class="footer-top">
+
+      <div class="footer-brand-column">
+
+        <a href="#home" class="brand footer-brand">
+
+          <span class="brand-icon">
+            <span class="brand-symbol">S</span>
+          </span>
+
+          <span class="brand-name">spendly<span>.</span></span>
+
+        </a>
+
+        <p>
+          A thoughtful space for understanding
+          and organizing your money.
+        </p>
+
+      </div>
+
+
+      <div class="footer-links-column">
+
+        <strong>Explore</strong>
+
+        <a href="#features">Features</a>
+        <a href="#experience">Experience</a>
+        <a href="#how-it-works">How it works</a>
+
+      </div>
+
+
+      <div class="footer-links-column">
+
+        <strong>Discover</strong>
+
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+        <a href="app/index.html">Dashboard</a>
+
+      </div>
+
+
+      <div class="footer-links-column">
+
+        <strong>Workspace</strong>
+
+        <a href="app/index.html">Open Spendly</a>
+        <a href="#home">Back to top ↑</a>
+
+      </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+      <span>
+        © <span id="currentYear"></span> Spendly. All rights reserved.
+      </span>
+
+      <span class="footer-tagline">
+        Your money. Understood.
+      </span>
+
+    </div>
+
+  </footer>
+
+
+  <!-- =====================================================
+       BACK TO TOP
+  ====================================================== -->
+
+  <button
+    class="back-to-top"
+    id="backToTop"
+    type="button"
+    aria-label="Back to top"
+  >
+    ↑
+  </button>
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+
+  <script src="script.js"></script>
+
+</body>
+</html>

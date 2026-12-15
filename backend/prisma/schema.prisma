@@ -1,0 +1,177 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+  TRANSFER
+}
+
+enum GoalStatus {
+  ACTIVE
+  COMPLETED
+  PAUSED
+}
+
+enum BillStatus {
+  PENDING
+  PAID
+  OVERDUE
+}
+
+enum RecurrenceFrequency {
+  DAILY
+  WEEKLY
+  MONTHLY
+  YEARLY
+}
+
+model Wallet {
+  id             String   @id @default(uuid()) @db.Uuid
+  name           String
+  type           String
+  openingBalance Decimal  @default(0) @db.Decimal(14, 2)
+  currency       String   @default("INR")
+  color          String?
+  isArchived     Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  transactions     Transaction[] @relation("WalletTransactions")
+  transfersReceived Transaction[] @relation("WalletTransfers")
+
+  @@index([isArchived])
+  @@index([name])
+}
+
+model Category {
+  id         String          @id @default(uuid()) @db.Uuid
+  name       String
+  type       TransactionType
+  color      String?
+  icon       String?
+  isDefault  Boolean         @default(false)
+  isArchived Boolean         @default(false)
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+
+  transactions Transaction[]
+  budgets      Budget[]
+
+  @@unique([name, type])
+  @@index([type])
+  @@index([isArchived])
+}
+
+model Transaction {
+  id           String          @id @default(uuid()) @db.Uuid
+  walletId     String          @db.Uuid
+  categoryId   String?         @db.Uuid
+  transferToId String?         @db.Uuid
+  type         TransactionType
+  amount       Decimal         @db.Decimal(14, 2)
+  description  String
+  notes        String?
+  merchant     String?
+  reference    String?
+  occurredAt   DateTime
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  wallet    Wallet    @relation("WalletTransactions", fields: [walletId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  category  Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  transferTo Wallet?  @relation("WalletTransfers", fields: [transferToId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([walletId, occurredAt])
+  @@index([categoryId])
+  @@index([transferToId])
+  @@index([occurredAt])
+  @@index([type, occurredAt])
+}
+
+model Budget {
+  id         String   @id @default(uuid()) @db.Uuid
+  categoryId String?  @db.Uuid
+  name       String
+  limit      Decimal  @db.Decimal(14, 2)
+  spent      Decimal  @default(0) @db.Decimal(14, 2)
+  startDate  DateTime
+  endDate    DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  category Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  @@index([startDate, endDate])
+  @@index([categoryId])
+}
+
+model Goal {
+  id          String     @id @default(uuid()) @db.Uuid
+  name        String
+  description String?
+  target      Decimal    @db.Decimal(14, 2)
+  saved       Decimal    @default(0) @db.Decimal(14, 2)
+  deadline    DateTime?
+  status      GoalStatus @default(ACTIVE)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([status])
+  @@index([deadline])
+}
+
+model Bill {
+  id        String     @id @default(uuid()) @db.Uuid
+  name      String
+  amount    Decimal    @db.Decimal(14, 2)
+  dueDate   DateTime
+  status    BillStatus @default(PENDING)
+  notes     String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@index([dueDate, status])
+}
+
+model RecurringTransaction {
+  id        String             @id @default(uuid()) @db.Uuid
+  name      String
+  amount    Decimal            @db.Decimal(14, 2)
+  type      TransactionType
+  frequency RecurrenceFrequency
+  nextDate  DateTime
+  isActive  Boolean            @default(true)
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+
+  @@index([nextDate, isActive])
+  @@index([type])
+}
+
+model AppLockSession {
+  id        String    @id @default(uuid()) @db.Uuid
+  tokenId   String    @unique @db.Uuid
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([expiresAt])
+  @@index([revokedAt])
+}
+
+model AppLockSettings {
+  id           String   @id @default("primary")
+  passwordHash String
+  updatedAt    DateTime @updatedAt
+}
+
+
+

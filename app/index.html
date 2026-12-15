@@ -1,0 +1,997 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090B">
+  <meta name="description" content="Spendly — understand your money, manage your spending and track your financial goals.">
+  <title>Spendly — Your money. Understood.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="./app-lock.css">
+  <script src="dashboard.js" defer></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+      <a href="../index.html" class="brand">
+        <span class="brand-icon">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span class="brand-name">spendly<span class="brand-period">.</span></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+
+      <nav class="navigation" aria-label="Main navigation">
+
+        <button class="nav-item active" data-page="overview">
+          <span class="nav-icon">◫</span>
+          <span>Overview</span>
+        </button>
+
+        <button class="nav-item" data-page="transactions">
+          <span class="nav-icon">↔</span>
+          <span>Transactions</span>
+        </button>
+
+        <button class="nav-item" data-page="budgets">
+          <span class="nav-icon">▤</span>
+          <span>Budgets</span>
+        </button>
+
+        <button class="nav-item" data-page="insights">
+          <span class="nav-icon">⌁</span>
+          <span>Insights</span>
+        </button>
+
+        <button class="nav-item" data-page="goals">
+          <span class="nav-icon">◎</span>
+          <span>Savings goals</span>
+        </button>
+
+        <button class="nav-item" data-page="bills">
+          <span class="nav-icon">▧</span>
+          <span>Bills</span>
+        </button>
+
+        <button class="nav-item" data-page="wallets">
+          <span class="nav-icon">▱</span>
+          <span>Wallets</span>
+        </button>
+
+        <button class="nav-item" data-page="cards">
+          <span class="nav-icon">▭</span>
+          <span>Cards</span>
+        </button>
+
+        <button class="nav-item" data-page="reports">
+          <span class="nav-icon">▥</span>
+          <span>Reports</span>
+        </button>
+
+      </nav>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="workspace-label">PREFERENCES</div>
+
+      <nav class="navigation">
+        <button class="nav-item" data-page="settings">
+          <span class="nav-icon">⚙</span>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-promo">
+        <div class="promo-glow"></div>
+        <span class="promo-tag">YOUR MONEY, CLEARER</span>
+        <h3>Small steps.<br>Better habits.</h3>
+        <p>Make every financial decision count.</p>
+        <button data-go-page="insights" class="promo-link">
+          Explore insights <span>↗</span>
+        </button>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="user-profile">
+          <div class="user-avatar" id="userAvatar">S</div>
+          <div class="user-details">
+            <strong id="sidebarUserName">Your profile</strong>
+            <span>Personal workspace</span>
+          </div>
+          <button class="profile-menu" data-go-page="settings" aria-label="Open settings">···</button>
+        </div>
+      </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ================= MAIN AREA ================= -->
+
+    <main class="main-area">
+
+      <!-- TOPBAR -->
+
+      <header class="topbar">
+
+        <div class="topbar-left">
+          <button class="mobile-menu" id="menuButton" aria-label="Open navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <div class="breadcrumb">
+            <span>Workspace</span>
+            <span class="breadcrumb-separator">/</span>
+            <strong id="breadcrumbPage">Overview</strong>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-date" id="currentDate"></div>
+
+          <button class="icon-button notification-button" aria-label="Notifications" title="Notifications">
+            ♧
+            <span class="notification-dot"></span>
+          </button>
+
+          <button class="topbar-avatar" id="topbarAvatar" data-go-page="settings" aria-label="Profile settings">S</button>
+        </div>
+
+      </header>
+
+      <div class="page-container">
+
+        <!-- ================= OVERVIEW ================= -->
+
+        <section class="page active" id="page-overview">
+
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR FINANCIAL SPACE</div>
+              <h1>Good to see you<span class="heading-period">.</span></h1>
+              <p>Here's what's happening with your money.</p>
+            </div>
+
+            <div class="heading-actions">
+              <button class="button-secondary" data-go-page="reports">
+                <span>↗</span> Reports
+              </button>
+              <button class="button-primary" id="quickAddButton">
+                <span>＋</span> Add transaction
+              </button>
+            </div>
+          </div>
+
+          <!-- SUMMARY CARDS -->
+
+          <div class="stats-grid">
+
+            <article class="stat-card balance-stat">
+              <div class="stat-top">
+                <span class="stat-label">Total balance</span>
+                <span class="stat-icon orange-icon">◈</span>
+              </div>
+              <div class="stat-value" id="overviewBalance">₹0</div>
+              <div class="stat-bottom">
+                <span class="stat-caption">Across all wallets</span>
+                <span class="stat-decoration">↗</span>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">Monthly income</span>
+                <span class="stat-icon green-icon">↙</span>
+              </div>
+              <div class="stat-value" id="overviewIncome">₹0</div>
+              <div class="stat-bottom">
+                <span class="stat-caption">This month</span>
+                <span class="stat-mini-label positive">INCOME</span>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">Monthly expenses</span>
+                <span class="stat-icon red-icon">↗</span>
+              </div>
+              <div class="stat-value" id="overviewExpenses">₹0</div>
+              <div class="stat-bottom">
+                <span class="stat-caption">This month</span>
+                <span class="stat-mini-label negative">SPENT</span>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">Net savings</span>
+                <span class="stat-icon purple-icon">◎</span>
+              </div>
+              <div class="stat-value" id="overviewSavings">₹0</div>
+              <div class="stat-bottom">
+                <span class="stat-caption">Income minus expenses</span>
+                <span class="stat-mini-label">NET</span>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- CHART AND CATEGORY -->
+
+          <div class="dashboard-grid main-dashboard-grid">
+
+            <article class="panel chart-panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="panel-kicker">YOUR MONEY FLOW</span>
+                  <h2>Income & expenses</h2>
+                  <p>Compare how money comes in and goes out.</p>
+                </div>
+
+                <select id="overviewPeriod" class="select-control" aria-label="Chart period">
+                  <option value="6">Last 6 months</option>
+                  <option value="3">Last 3 months</option>
+                  <option value="12">Last 12 months</option>
+                </select>
+              </div>
+
+              <div class="chart-legend">
+                <span><i class="legend-dot income-dot"></i> Income</span>
+                <span><i class="legend-dot expense-dot"></i> Expenses</span>
+              </div>
+
+              <div class="bar-chart" id="overviewChart"></div>
+            </article>
+
+            <article class="panel category-panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="panel-kicker">SPENDING BREAKDOWN</span>
+                  <h2>Where it goes</h2>
+                  <p>Your top expense categories.</p>
+                </div>
+                <button class="text-link" data-go-page="insights">Details ↗</button>
+              </div>
+
+              <div class="category-list" id="overviewCategories"></div>
+            </article>
+
+          </div>
+
+          <!-- TRANSACTIONS AND BUDGETS -->
+
+          <div class="dashboard-grid bottom-dashboard-grid">
+
+            <article class="panel transactions-panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="panel-kicker">RECENT ACTIVITY</span>
+                  <h2>Latest transactions</h2>
+                </div>
+                <button class="text-link" data-go-page="transactions">View all ↗</button>
+              </div>
+
+              <div class="transaction-list" id="overviewTransactions"></div>
+            </article>
+
+            <div class="overview-side-stack">
+
+              <article class="panel overview-budget-panel">
+                <div class="panel-heading">
+                  <div>
+                    <span class="panel-kicker">SPENDING LIMITS</span>
+                    <h2>Your budgets</h2>
+                  </div>
+                  <button class="text-link" data-go-page="budgets">View ↗</button>
+                </div>
+                <div id="overviewBudgets"></div>
+              </article>
+
+              <article class="panel overview-goal-panel">
+                <div class="panel-heading">
+                  <div>
+                    <span class="panel-kicker">FUTURE PLANS</span>
+                    <h2>Savings goals</h2>
+                  </div>
+                  <button class="text-link" data-go-page="goals">View ↗</button>
+                </div>
+                <div id="overviewGoals"></div>
+              </article>
+
+            </div>
+
+          </div>
+
+          <div class="page-footer">
+            <span>SPENDLY FINANCIAL OVERVIEW</span>
+            <span>Your money. Understood.</span>
+          </div>
+
+        </section>
+
+
+        <!-- ================= TRANSACTIONS ================= -->
+
+        <section class="page" id="page-transactions">
+
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span> MONEY MOVEMENT</div>
+              <h1>Transactions<span class="heading-period">.</span></h1>
+              <p>Every inflow and outflow, organised in one place.</p>
+            </div>
+
+            <button class="button-primary" data-open-modal="transaction">
+              ＋ Add transaction
+            </button>
+          </div>
+
+          <div class="compact-stats">
+            <article class="compact-stat">
+              <span>Monthly income</span>
+              <strong class="positive" id="transactionIncome">₹0</strong>
+            </article>
+
+            <article class="compact-stat">
+              <span>Monthly expenses</span>
+              <strong class="negative" id="transactionExpenses">₹0</strong>
+            </article>
+
+            <article class="compact-stat">
+              <span>All transactions</span>
+              <strong id="transactionCount">0</strong>
+            </article>
+          </div>
+
+          <article class="panel table-panel">
+            <div class="panel-heading table-heading">
+              <div>
+                <span class="panel-kicker">ACTIVITY HISTORY</span>
+                <h2>All transactions</h2>
+              </div>
+
+              <div class="table-tools">
+                <label class="search-box">
+                  <span>⌕</span>
+                  <input
+                    type="search"
+                    id="transactionSearch"
+                    placeholder="Search transactions..."
+                  >
+                </label>
+
+                <select id="transactionFilter" class="select-control">
+                  <option value="all">All types</option>
+                  <option value="income">Income</option>
+                  <option value="expense">Expenses</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-meta">
+              <span id="transactionResultCount">0 records</span>
+              <span>Sorted by newest first</span>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>TRANSACTION</th>
+                    <th>CATEGORY</th>
+                    <th>DATE</th>
+                    <th>WALLET</th>
+                    <th>AMOUNT</th>
+                    <th>ACTIONS</th>
+                  </tr>
+                </thead>
+                <tbody id="transactionsTable"></tbody>
+              </table>
+            </div>
+          </article>
+
+        </section>
+
+
+        <!-- ================= BUDGETS ================= -->
+
+        <section class="page" id="page-budgets">
+
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span> SPENDING CONTROL</div>
+              <h1>Budgets<span class="heading-period">.</span></h1>
+              <p>Give your spending a plan and stay in control.</p>
+            </div>
+
+            <button class="button-primary" data-open-modal="budget">
+              ＋ Create budget
+            </button>
+          </div>
+
+          <div class="compact-stats">
+            <article class="compact-stat">
+              <span>Total budget</span>
+              <strong id="budgetTotal">₹0</strong>
+            </article>
+
+            <article class="compact-stat">
+              <span>Amount spent</span>
+              <strong class="negative" id="budgetSpent">₹0</strong>
+            </article>
+
+            <article class="compact-stat">
+              <span>Remaining budget</span>
+              <strong class="positive" id="budgetRemaining">₹0</strong>
+            </article>
+          </div>
+
+          <div class="section-intro">
+            <div>
+              <span class="panel-kicker">CATEGORY PLANNING</span>
+              <h2>Your spending limits</h2>
+            </div>
+            <span class="section-note">Monthly tracking</span>
+          </div>
+
+          <div class="cards-grid" id="budgetsGrid"></div>
+
+        </section>
+
+
+        <!-- ================= INSIGHTS ================= -->
+
+        <section class="page" id="page-insights">
+
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span> FINANCIAL INTELLIGENCE</div>
+              <h1>Insights<span class="heading-period">.</span></h1>
+              <p>Understand patterns in your financial activity.</p>
+            </div>
+          </div>
+
+          <div class="compact-stats">
+            <article class="compact-stat">
+              <span>Income this month</span>
+              <strong class="positive" id="insightIncome">₹0</strong>
+            </article>
+
+            <article class="compact-stat">
+              <span>Expenses this month</span>
+              <strong class="negative" id="insightExpenses">₹0</strong>
+            </article>
+
+            <article class="compact-stat">
+              <span>Net cash flow</span>
+              <strong id="insightNet">₹0</strong>
+            </article>
+          </div>
+
+          <div class="dashboard-grid insight-grid">
+
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="panel-kicker">CATEGORY ANALYSIS</span>
+                  <h2>Spending distribution</h2>
+                  <p>How your expenses are distributed.</p>
+                </div>
+              </div>
+
+              <div class="category-list insight-category-list" id="insightCategories"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="panel-kicker">FINANCIAL SUMMARY</span>
+                  <h2>Your monthly picture</h2>
+                  <p>A breakdown of your current activity.</p>
+                </div>
+              </div>
+
+              <div class="insight-summary" id="insightSummary"></div>
+            </article>
+
+          </div>
+
+        </section>
+
+
+        <!-- ================= GOALS ================= -->
+
+        <section class="page" id="page-goals">
+
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span> BUILD YOUR FUTURE</div>
+              <h1>Savings goals<span class="heading-period">.</span></h1>
+              <p>Turn financial intentions into achievable milestones.</p>
+            </div>
+
+            <button class="button-primary" data-open-modal="goal">
+              ＋ New goal
+            </button>
+          </div>
+
+          <div class="goal-banner">
+            <div class="goal-banner-content">
+              <span class="panel-kicker">A LITTLE PROGRESS ADDS UP</span>
+              <h2>Make room for<br><em>what matters.</em></h2>
+              <p>Track each goal and record your savings contributions as you go.</p>
+            </div>
+            <div class="goal-banner-art">
+              <div class="goal-orbit orbit-a"></div>
+              <div class="goal-orbit orbit-b"></div>
+              <div class="goal-orbit orbit-c"></div>
+              <span>◎</span>
+            </div>
+          </div>
+
+          <div class="section-intro">
+            <div>
+              <span class="panel-kicker">YOUR MILESTONES</span>
+              <h2>All savings goals</h2>
+            </div>
+          </div>
+
+          <div class="cards-grid" id="goalsGrid"></div>
+
+        </section>
+
+
+        <!-- ================= BILLS ================= -->
+
+        <section class="page" id="page-bills">
+
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span> RECURRING RESPONSIBILITIES</div>
+              <h1>Bills<span class="heading-period">.</span></h1>
+              <p>Keep track of upcoming payments and payment records.</p>
+            </div>
+
+            <button class="button-primary" data-open-modal="bill">
+              ＋ Add bill
+            </button>
+          </div>
+
+          <div class="compact-stats">
+            <article class="compact-stat">
+              <span>Pending bills</span>
+              <strong id="pendingBills">0</strong>
+            </article>
+
+            <article class="compact-stat">
+              <span>Pending amount</span>
+              <strong class="negative" id="pendingAmount">₹0</strong>
+            </article>
+
+            <article class="compact-stat">
+              <span>Paid bills</span>
+              <strong class="positive" id="paidBills">0</strong>
+            </article>
+          </div>
+
+          <article class="panel table-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">PAYMENT TRACKER</span>
+                <h2>All bills</h2>
+                <p>Mark a bill paid to record its expense.</p>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>BILL</th>
+                    <th>DUE DATE</th>
+                    <th>WALLET</th>
+                    <th>AMOUNT</th>
+                    <th>STATUS</th>
+                    <th>ACTIONS</th>
+                  </tr>
+                </thead>
+                <tbody id="billsTable"></tbody>
+              </table>
+            </div>
+          </article>
+
+        </section>
+
+
+        <!-- ================= WALLETS ================= -->
+
+        <section class="page" id="page-wallets">
+
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR MONEY, ORGANISED</div>
+              <h1>Wallets<span class="heading-period">.</span></h1>
+              <p>Manage the accounts and cash balances you track.</p>
+            </div>
+
+            <button class="button-primary" data-open-modal="wallet">
+              ＋ Add wallet
+            </button>
+          </div>
+
+          <div class="compact-stats">
+            <article class="compact-stat">
+              <span>Total tracked balance</span>
+              <strong id="walletTotal">₹0</strong>
+            </article>
+
+            <article class="compact-stat">
+              <span>Wallets</span>
+              <strong id="walletCount">0</strong>
+            </article>
+          </div>
+
+          <div class="section-intro">
+            <div>
+              <span class="panel-kicker">ACCOUNT COLLECTION</span>
+              <h2>Your wallets</h2>
+            </div>
+          </div>
+
+          <div class="cards-grid" id="walletsGrid"></div>
+
+        </section>
+
+
+        <!-- ================= CARDS ================= -->
+
+        <section class="page" id="page-cards">
+
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span> PAYMENT METHODS</div>
+              <h1>Your cards<span class="heading-period">.</span></h1>
+              <p>Keep a visual record of your debit, credit and prepaid cards.</p>
+            </div>
+
+            <button class="button-primary" data-open-modal="card">
+              ＋ Add card
+            </button>
+          </div>
+
+          <div class="card-notice">
+            <span class="notice-icon">ⓘ</span>
+            <p>
+              These are display-only card records. Never enter a PIN,
+              CVV, password or full card number. Spendly does not process
+              card payments.
+            </p>
+          </div>
+
+          <div class="section-intro">
+            <div>
+              <span class="panel-kicker">YOUR COLLECTION</span>
+              <h2>Saved card records</h2>
+            </div>
+            <span class="section-note">Only last four digits are stored</span>
+          </div>
+
+          <div class="cards-grid payment-cards-grid" id="cardsGrid"></div>
+
+        </section>
+
+
+        <!-- ================= REPORTS ================= -->
+
+        <section class="page" id="page-reports">
+
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span> FINANCIAL OVERVIEW</div>
+              <h1>Reports<span class="heading-period">.</span></h1>
+              <p>Review your recorded financial activity.</p>
+            </div>
+
+            <div class="heading-actions">
+              <button class="button-secondary" id="exportCsvButton">
+                ↓ Export CSV
+              </button>
+              <button class="button-primary" id="reportDownloadButton">
+                ↓ Download backup
+              </button>
+            </div>
+          </div>
+
+          <div class="compact-stats">
+            <article class="compact-stat">
+              <span>Recorded income</span>
+              <strong class="positive" id="reportIncome">₹0</strong>
+            </article>
+
+            <article class="compact-stat">
+              <span>Recorded expenses</span>
+              <strong class="negative" id="reportExpenses">₹0</strong>
+            </article>
+
+            <article class="compact-stat">
+              <span>Net recorded amount</span>
+              <strong id="reportNet">₹0</strong>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">EXPENSE ANALYSIS</span>
+                <h2>Category report</h2>
+                <p>Expense distribution across all recorded transactions.</p>
+              </div>
+            </div>
+
+            <div class="category-list report-category-list" id="reportCategories"></div>
+          </article>
+
+          <article class="panel report-export-panel">
+            <div>
+              <span class="panel-kicker">YOUR DATA, YOUR CONTROL</span>
+              <h2>Keep a copy of your records.</h2>
+              <p>Export transactions as CSV or download a complete JSON backup.</p>
+            </div>
+
+            <div class="report-export-actions">
+              <button class="button-secondary" id="exportCsvButton" type="button">
+                ↓ Export CSV
+              </button>
+              <button class="button-primary" id="reportDownloadButton" type="button">
+                ↓ Download JSON
+              </button>
+            </div>
+          </article>
+
+        </section>
+
+
+        <!-- ================= SETTINGS ================= -->
+
+        <section class="page" id="page-settings">
+
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span> PERSONALISE YOUR SPACE</div>
+              <h1>Settings<span class="heading-period">.</span></h1>
+              <p>Manage your Spendly preferences and local data.</p>
+            </div>
+          </div>
+
+          <div class="settings-layout">
+
+            <article class="panel settings-panel">
+              <div class="settings-heading">
+                <div class="settings-icon">◎</div>
+                <div>
+                  <h2>Profile preferences</h2>
+                  <p>Choose how your workspace is displayed.</p>
+                </div>
+              </div>
+
+              <div class="settings-field">
+                <label for="settingsName">Display name</label>
+                <input
+                  type="text"
+                  id="settingsName"
+                  maxlength="80"
+                  placeholder="Your name"
+                >
+              </div>
+
+              <div class="settings-field">
+                <label for="settingsCurrency">Currency</label>
+                <select id="settingsCurrency">
+                  <option value="INR">INR — Indian Rupee (₹)</option>
+                  <option value="USD">USD — US Dollar ($)</option>
+                  <option value="EUR">EUR — Euro (€)</option>
+                  <option value="GBP">GBP — British Pound (£)</option>
+                  <option value="AED">AED — UAE Dirham</option>
+                  <option value="SGD">SGD — Singapore Dollar</option>
+                  <option value="CAD">CAD — Canadian Dollar</option>
+                  <option value="AUD">AUD — Australian Dollar</option>
+                </select>
+              </div>
+
+              <button class="button-primary" id="saveSettingsButton">
+                Save preferences
+              </button>
+            </article>
+
+            <article class="panel settings-panel">
+              <div class="settings-heading">
+                <div class="settings-icon">⇩</div>
+                <div>
+                  <h2>Data backup</h2>
+                  <p>Download a copy of your Spendly information.</p>
+                </div>
+              </div>
+
+              <div class="settings-info">
+                <strong>Local data storage</strong>
+                <p>
+                  Your dashboard currently saves information in this
+                  browser's local storage. Download a backup before
+                  clearing browser data or switching devices.
+                </p>
+              </div>
+
+              <button class="button-secondary" id="backupButton">
+                Download JSON backup
+              </button>
+            </article>
+
+            <article class="panel settings-panel danger-panel">
+              <div class="settings-heading">
+                <div class="settings-icon danger-icon">!</div>
+                <div>
+                  <h2>Reset workspace</h2>
+                  <p>Start over with the default sample data.</p>
+                </div>
+              </div>
+
+              <div class="settings-info">
+                <strong>This action cannot be undone.</strong>
+                <p>
+                  Resetting removes your locally saved transactions,
+                  wallets, budgets, goals, bills and card records.
+                  Export a backup first if you need to keep them.
+                </p>
+              </div>
+
+              <button class="button-danger" id="resetButton">
+                Reset all data
+              </button>
+            </article>
+
+          </div>
+
+        </section>
+
+      </div>
+
+      <footer class="app-footer">
+        <span>SPENDLY <span class="brand-period">.</span></span>
+        <span>Your money. Understood.</span>
+        <span>Personal finance workspace</span>
+      </footer>
+
+    </main>
+
+  </div>
+
+
+<!-- SPENDLY APP LOCK -->
+<div id="spendly-lock-screen">
+  <div class="lock-card">
+    <div class="lock-logo">S</div>
+
+    <h1>Welcome back.</h1>
+    <p>Your money. Understood.<br>Unlock your personal Spendly workspace.</p>
+
+    <form id="spendly-unlock-form">
+      <input
+        id="spendly-lock-password"
+        class="lock-input"
+        type="password"
+        placeholder="Enter your app password"
+        autocomplete="current-password"
+        required
+      />
+
+      <button
+        id="spendly-unlock-button"
+        class="lock-button"
+        type="submit"
+      >
+        Unlock Spendly
+      </button>
+
+      <div
+        id="spendly-lock-message"
+        class="lock-message"
+        role="status"
+        aria-live="polite"
+      ></div>
+    </form>
+
+    <div class="lock-footer">
+      Secure personal workspace
+    </div>
+  </div>
+</div>
+
+<script src="./api.js"></script>
+<script src="./app-lock.js"></script>
+<script src="./dashboard-api.js"></script>
+<script src="./dashboard.js"></script>
+</html>
+
+
+  <!-- ================= ADD / EDIT MODAL ================= -->
+
+  <div
+    class="modal-overlay"
+    id="modalOverlay"
+    aria-hidden="true"
+  >
+
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+
+      <div class="modal-header">
+        <div>
+          <span class="panel-kicker">SPENDLY WORKSPACE</span>
+          <h2 id="modalTitle">Add item</h2>
+        </div>
+
+        <button
+          class="modal-close"
+          id="modalClose"
+          type="button"
+          aria-label="Close modal"
+        >×</button>
+      </div>
+
+      <form id="modalForm">
+
+        <div class="modal-fields" id="modalFields"></div>
+
+        <div class="modal-footer">
+          <button
+            class="button-secondary"
+            type="button"
+            id="modalCancel"
+          >
+            Cancel
+          </button>
+
+          <button
+            class="button-primary"
+            type="submit"
+          >
+            Save changes
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <!-- ================= TOAST ================= -->
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
