@@ -1,7 +1,7 @@
-
+﻿
 "use strict";
 
-const API_BASE_URL = "http://127.0.0.1:4000/api/v1";
+const API_BASE_URL = "https://spendly-production-2132bb60.up.railway.app/api/v1";
 
 class SpendlyAPI {
   async request(endpoint, options = {}) {
@@ -327,3 +327,4 @@ class SpendlyAPI {
 }
 
 window.SpendlyAPI = new SpendlyAPI();
+
