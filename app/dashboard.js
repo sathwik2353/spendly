@@ -1,8 +1,8 @@
-
+﻿
 "use strict";
 
 /* =========================================================
-   SPENDLY — COMPLETE DASHBOARD APPLICATION
+   SPENDLY â€” COMPLETE DASHBOARD APPLICATION
    Storage | Navigation | Transactions | Budgets | Insights
    Goals | Bills | Wallets | Cards | Reports | Settings
 ========================================================= */
@@ -43,20 +43,20 @@ const CATEGORIES = {
 };
 
 const CATEGORY_ICONS = {
-  Food: "🍜",
-  Shopping: "🛍",
-  Transport: "🚕",
-  Entertainment: "🎬",
-  Bills: "🧾",
-  Health: "✚",
-  Education: "📚",
-  Travel: "✈",
-  Other: "◈",
-  Salary: "↙",
-  Business: "▣",
-  Freelance: "✦",
-  Investment: "↗",
-  Gift: "🎁"
+  Food: "ðŸœ",
+  Shopping: "ðŸ›",
+  Transport: "ðŸš•",
+  Entertainment: "ðŸŽ¬",
+  Bills: "ðŸ§¾",
+  Health: "âœš",
+  Education: "ðŸ“š",
+  Travel: "âœˆ",
+  Other: "â—ˆ",
+  Salary: "â†™",
+  Business: "â–£",
+  Freelance: "âœ¦",
+  Investment: "â†—",
+  Gift: "ðŸŽ"
 };
 
 const CARD_THEMES = [
@@ -407,7 +407,7 @@ function emptyState(message) {
 }
 
 function getIcon(category) {
-  return CATEGORY_ICONS[category] || "◈";
+  return CATEGORY_ICONS[category] || "â—ˆ";
 }
 
 function getWallet(walletId) {
@@ -746,7 +746,7 @@ function renderOverviewTransactions() {
           <div class="transaction-copy">
             <strong>${escapeHTML(item.title)}</strong>
             <small>
-              ${escapeHTML(item.category)} ·
+              ${escapeHTML(item.category)} Â·
               ${formatDate(item.date)}
             </small>
           </div>
@@ -754,7 +754,7 @@ function renderOverviewTransactions() {
           <span class="transaction-value ${
             item.type === "income" ? "positive" : "negative"
           }">
-            ${item.type === "income" ? "+" : "−"}${money(item.amount)}
+            ${item.type === "income" ? "+" : "âˆ’"}${money(item.amount)}
           </span>
         </div>
       `).join("")
@@ -866,7 +866,7 @@ function renderTransactions() {
           <td class="${
             item.type === "income" ? "positive" : "negative"
           }">
-            ${item.type === "income" ? "+" : "−"}${money(item.amount)}
+            ${item.type === "income" ? "+" : "âˆ’"}${money(item.amount)}
           </td>
 
           <td>
@@ -1101,7 +1101,7 @@ function renderGoals() {
               ${actionButtons(
                 "goal",
                 goal.id,
-                `<button data-action="contribute" data-type="goal" data-id="${goal.id}">＋ Add savings</button>`
+                `<button data-action="contribute" data-type="goal" data-id="${goal.id}">ï¼‹ Add savings</button>`
               )}
             </div>
           </article>
@@ -1207,7 +1207,7 @@ function renderWallets() {
             <div class="wallet-visual ${escapeHTML(wallet.color || "")}">
               <div class="data-card-head">
                 <strong>${escapeHTML(wallet.name)}</strong>
-                <span>◈</span>
+                <span>â—ˆ</span>
               </div>
 
               <div>
@@ -1249,13 +1249,13 @@ function renderCards() {
             <div class="payment-card-visual ${theme}">
               <div class="data-card-head">
                 <strong>SPENDLY</strong>
-                <span>◈</span>
+                <span>â—ˆ</span>
               </div>
 
               <div class="card-chip"></div>
 
               <div class="card-number">
-                •••• &nbsp; •••• &nbsp; •••• &nbsp; ${escapeHTML(lastFour)}
+                â€¢â€¢â€¢â€¢ &nbsp; â€¢â€¢â€¢â€¢ &nbsp; â€¢â€¢â€¢â€¢ &nbsp; ${escapeHTML(lastFour)}
               </div>
 
               <div class="card-visual-bottom">
@@ -1281,7 +1281,7 @@ function renderCards() {
             </div>
 
             <div class="data-card-foot">
-              <span>•••• ${escapeHTML(lastFour)}</span>
+              <span>â€¢â€¢â€¢â€¢ ${escapeHTML(lastFour)}</span>
               <span>Personal card record</span>
             </div>
           </article>
@@ -2070,6 +2070,29 @@ function replaceItem(collectionName, id, replacement) {
 
 /* -------------------- 19. EDIT AND DELETE -------------------- */
 
+
+// Shared Edit/Delete action buttons
+function actionButtons(type, id, extraButton = "") {
+  return `
+    <div class="table-actions">
+      <button
+        class="small-action"
+        data-action="edit"
+        data-type="${type}"
+        data-id="${id}"
+      >Edit</button>
+
+      <button
+        class="small-action"
+        data-action="delete"
+        data-type="${type}"
+        data-id="${id}"
+      >Delete</button>
+
+      ${extraButton}
+    </div>
+  `;
+}
 function editItem(type, id) {
   if (type === "goal" || type === "transaction" ||
       type === "budget" || type === "bill" ||
@@ -2393,7 +2416,7 @@ document.addEventListener(
 );
 
 /* =========================================================
-   SPENDLY — LIVE DASHBOARD RENDERING
+   SPENDLY â€” LIVE DASHBOARD RENDERING
 ========================================================= */
 
 (() => {
@@ -2530,3 +2553,4 @@ document.addEventListener(
     );
   });
 })();
+
