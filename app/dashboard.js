@@ -2402,120 +2402,32 @@ document.addEventListener(
   initializeSpendly
 );
 
+
 /* =========================================================
    SPENDLY — LIVE DASHBOARD RENDERING
 ========================================================= */
 
 (() => {
-  const money = (value, currency = "INR") =>
-    new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency,
-      maximumFractionDigits: 2
-    }).format(Number(value || 0));
+  "use strict";
 
-  const find = (selectors) => {
-    for (const selector of selectors) {
-      const element = document.querySelector(selector);
-      if (element) return element;
+  const money = (value, currency = "INR") => {
+    const amount = Number(value);
+
+    if (!Number.isFinite(amount)) return "—";
+
+    try {
+      return new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency,
+        maximumFractionDigits: 0
+      }).format(amount);
+    } catch {
+      return `${currency} ${amount.toFixed(0)}`;
     }
-    return null;
   };
-
-  const setText = (selectors, value) => {
-    const element = find(selectors);
-    if (element) element.textContent = value;
-  };
-
-  function renderOverview(state) {
-    const overview = state.overview;
-    if (!overview) return;
-
-    const currency = overview.currency || "INR";
-
-    setText(
-      ["#totalBalance", "#total-balance", "[data-stat='balance']"],
-      money(overview.balance, currency)
-    );
-
-    setText(
-      ["#monthlyIncome", "#monthly-income", "[data-stat='income']"],
-      money(overview.income, currency)
-    );
-
-    setText(
-      ["#monthlyExpenses", "#monthly-expenses", "[data-stat='expenses']"],
-      money(overview.expenses, currency)
-    );
-
-    setText(
-      ["#cashFlow", "#cash-flow", "[data-stat='cashflow']"],
-      money(overview.cashFlow, currency)
-    );
-
-    setText(
-      ["#walletCount", "[data-stat='wallets']"],
-      String(overview.walletCount ?? 0)
-    );
-
-    setText(
-      ["#budgetCount", "[data-stat='budgets']"],
-      String(overview.activeBudgetCount ?? 0)
-    );
-
-    setText(
-      ["#goalCount", "[data-stat='goals']"],
-      String(overview.activeGoalCount ?? 0)
-    );
-
-    setText(
-      ["#billCount", "[data-stat='bills']"],
-      String(overview.unpaidBillCount ?? 0)
-    );
-  }
-
-  function renderRecentTransactions(state) {
-    const container = find([
-      "#recentTransactions",
-      "#recent-transactions",
-      "[data-section='recent-transactions']"
-    ]);
-
-    if (!container) return;
-
-    const transactions =
-      state.dashboard?.recentTransactions || [];
-
-    if (!transactions.length) {
-      container.innerHTML =
-        '<div class="empty-state">No transactions yet.</div>';
-      return;
-    }
-
-    container.innerHTML = transactions.map((transaction) => {
-      const amount = money(
-        transaction.amount,
-        transaction.wallet?.currency || "INR"
-      );
-
-      const isIncome = transaction.type === "INCOME";
-
-      return `
-        <div class="transaction-row">
-          <div class="transaction-info">
-            <strong>${escapeHTML(transaction.description || "Transaction")}</strong>
-            <small>${escapeHTML(transaction.category?.name || transaction.type || "")}</small>
-          </div>
-          <div class="transaction-amount ${isIncome ? "income" : "expense"}">
-            ${isIncome ? "+" : "-"}${amount}
-          </div>
-        </div>
-      `;
-    }).join("");
-  }
 
   function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, character => ({
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
       "&": "&amp;",
       "<": "&lt;",
       ">": "&gt;",
@@ -2524,19 +2436,218 @@ document.addEventListener(
     })[character]);
   }
 
-  function render(state) {
+  function firstValue(object, keys) {
+    if (!object || typeof object !== "object") {
+      return undefined;
+    }
+
+    for (const key of keys) {
+      const value = object[key];
+
+      if (value !== undefined && value !== null) {
+        return value;
+      }
+    }
+
+    return undefined;
+  }
+
+  function renderOverview(state) {
+    const overview =
+      state.overview ||
+      state.dashboard?.overview ||
+      state.dashboard?.summary ||
+      state.dashboard?.stats ||
+      state.dashboard;
+
+    if (!overview) return;
+
+    const currency =
+      firstValue(overview, ["currency", "currencyCode"]) || "INR";
+
+    const balance = firstValue(overview, [
+      "balance",
+      "totalBalance",
+      "currentBalance",
+      "total_balance"
+    ]);
+
+    const income = firstValue(overview, [
+      "income",
+      "monthlyIncome",
+      "totalIncome",
+      "monthly_income"
+    ]);
+
+    const expenses = firstValue(overview, [
+      "expenses",
+      "monthlyExpenses",
+      "totalExpenses",
+      "monthly_expenses"
+    ]);
+
+    let savings = firstValue(overview, [
+      "savings",
+      "netSavings",
+      "cashFlow",
+      "net_savings",
+      "cash_flow"
+    ]);
+
+    if (
+      savings === undefined &&
+      income !== undefined &&
+      expenses !== undefined
+    ) {
+      savings = Number(income) - Number(expenses);
+    }
+
+    const updates = [
+      ["overviewBalance", balance],
+      ["overviewIncome", income],
+      ["overviewExpenses", expenses],
+      ["overviewSavings", savings]
+    ];
+
+    updates.forEach(([id, value]) => {
+      const element = document.getElementById(id);
+
+      if (element && value !== undefined) {
+        element.textContent = money(value, currency);
+      }
+    });
+  }
+
+  function renderRecentTransactions(state) {
+    const container = document.getElementById(
+      "overviewTransactions"
+    );
+
+    if (!container) return;
+
+    const transactions =
+      state.recentTransactions?.length
+        ? state.recentTransactions
+        : state.dashboard?.recentTransactions ||
+          state.dashboard?.transactions ||
+          [];
+
+    if (!Array.isArray(transactions)) return;
+
+    if (!transactions.length) {
+      container.innerHTML =
+        '<div class="empty-state">Your transactions will appear here.</div>';
+      return;
+    }
+
+    container.innerHTML = transactions
+      .slice(0, 5)
+      .map(transaction => {
+        const title =
+          transaction.description ||
+          transaction.title ||
+          transaction.name ||
+          "Transaction";
+
+        const category =
+          typeof transaction.category === "object"
+            ? transaction.category?.name
+            : transaction.category;
+
+        const type = String(
+          transaction.type || ""
+        ).toLowerCase();
+
+        const isIncome = type === "income";
+
+        const amount = money(
+          transaction.amount,
+          transaction.wallet?.currency || "INR"
+        );
+
+        const dateValue =
+          transaction.date ||
+          transaction.transactionDate ||
+          transaction.createdAt;
+
+        let formattedDate = "";
+
+        if (dateValue) {
+          const date = new Date(dateValue);
+
+          if (!Number.isNaN(date.getTime())) {
+            formattedDate = date.toLocaleDateString("en-IN", {
+              day: "numeric",
+              month: "short",
+              year: "numeric"
+            });
+          }
+        }
+
+        const description = [
+          category || type,
+          formattedDate
+        ].filter(Boolean).join(" · ");
+
+        return `
+          <div class="transaction-row">
+            <div class="transaction-symbol">◈</div>
+
+            <div class="transaction-copy">
+              <strong>${escapeHTML(title)}</strong>
+              <small>${escapeHTML(description)}</small>
+            </div>
+
+            <span class="transaction-value ${
+              isIncome ? "positive" : "negative"
+            }">
+              ${isIncome ? "+" : "−"}${amount}
+            </span>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function renderLiveDashboard(state) {
+    if (!state || !state.loaded) return;
+
     renderOverview(state);
     renderRecentTransactions(state);
   }
 
-  document.addEventListener("spendly:data-loaded", (event) => {
-    render(event.detail);
+  document.addEventListener("spendly:data-loaded", event => {
+    renderLiveDashboard(event.detail);
   });
 
-  document.addEventListener("spendly:data-error", (event) => {
+  /*
+    Reapply server values after normal dashboard navigation.
+    The original dashboard renderAll() uses local browser data.
+  */
+  const originalRenderAll = window.renderAll;
+
+  if (
+    typeof originalRenderAll === "function" &&
+    !originalRenderAll.__spendlyApiWrapped
+  ) {
+    const wrappedRenderAll = function (...args) {
+      const result = originalRenderAll.apply(this, args);
+
+      if (window.SpendlyData?.state?.loaded) {
+        renderLiveDashboard(window.SpendlyData.state);
+      }
+
+      return result;
+    };
+
+    wrappedRenderAll.__spendlyApiWrapped = true;
+    window.renderAll = wrappedRenderAll;
+  }
+
+  document.addEventListener("spendly:data-error", event => {
     console.error(
       "Unable to load live Spendly data:",
-      event.detail.message
+      event.detail?.message
     );
   });
 })();

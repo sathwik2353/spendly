@@ -37,10 +37,10 @@
     "typescript": "^5.9.3"
   },
   "allowScripts": {
-    "@prisma/client@6.19.0": true,
-    "esbuild@0.28.2": true,
+    "@prisma/client@7.10.1": true,
     "@prisma/engines@7.10.1": true,
     "argon2@0.45.3": true,
+    "esbuild@0.28.2": true,
     "prisma@7.10.1": true
   },
   "overrides": {

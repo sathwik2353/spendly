@@ -15,19 +15,23 @@
 
   let unlocked = false;
 
+  function announceUnlocked() {
+    unlocked = true;
+    screen.hidden = true;
+    passwordInput.value = "";
+    message.textContent = "";
+
+    document.dispatchEvent(
+      new CustomEvent("spendly:unlocked")
+    );
+  }
+
   function showLock(text = "") {
     unlocked = false;
     screen.hidden = false;
     passwordInput.value = "";
     message.textContent = text;
     message.classList.remove("success");
-  }
-
-  function hideLock() {
-    unlocked = true;
-    screen.hidden = true;
-    passwordInput.value = "";
-    message.textContent = "";
   }
 
   async function checkStatus() {
@@ -37,7 +41,7 @@
       const result = await window.SpendlyAPI.status();
 
       if (result.data?.unlocked === true) {
-        hideLock();
+        announceUnlocked();
       } else {
         showLock();
         passwordInput.focus();
@@ -54,7 +58,7 @@
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const password = passwordInput.value;
+    const password = passwordInput.value.trim();
 
     if (!password) {
       message.textContent = "Enter your app-lock password.";
@@ -67,11 +71,7 @@
 
     try {
       await window.SpendlyAPI.unlock(password);
-      hideLock();
-
-      document.dispatchEvent(
-        new CustomEvent("spendly:unlocked")
-      );
+      announceUnlocked();
     } catch (error) {
       message.textContent =
         error.status === 401
@@ -81,7 +81,10 @@
       button.disabled = false;
       button.textContent = "Unlock Spendly";
       passwordInput.value = "";
-      passwordInput.focus();
+
+      if (!unlocked) {
+        passwordInput.focus();
+      }
     }
   });
 
